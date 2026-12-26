@@ -43,7 +43,10 @@ export interface CertificationItem {
   title: string;
   issuer: string;
   focus: string;
+  issuedDate?: string;
+  credentialId?: string;
   imageSrc?: string;
+  pdfSrc?: string;
 }
 
 export const PERSONAL_INFO = {
@@ -68,7 +71,7 @@ export const PERSONAL_INFO = {
    * Set to a valid file path in `public/` (e.g. '/Ashutosh_Pandey_Resume.pdf')
    * when a resume PDF is supplied. When null, no resume download button is rendered.
    */
-  resumeUrl: null as string | null,
+  resumeUrl: '/Ashutosh_Pandey_Resume.pdf' as string | null,
 };
 
 export const ABOUT_TEXT = {
@@ -246,19 +249,36 @@ export const PROJECTS: ProjectItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
-    title: 'ServiceNow Virtual Internship Program',
-    issuer: 'ServiceNow',
-    focus: 'Enterprise platform workflows, cloud fundamentals, and virtual internship training.',
+    title: 'Virtual Internship Program',
+    issuer: 'ServiceNow · AICTE · SmartBridge',
+    focus:
+      'ServiceNow Administration Fundamentals, Agentic AI, Flows, Automated Test Framework (ATF), Reports, and CSA Exam Preparation.',
+    issuedDate: 'October 01, 2026',
+    credentialId: 'SNU2036356',
+    imageSrc: '/certificates/servicenow.jpg',
   },
   {
-    title: 'Apply AI',
-    issuer: 'Cisco',
-    focus: 'Practical application of Artificial Intelligence concepts and real-world AI workflows.',
+    title: 'Apply AI: Analyze Customer Reviews',
+    issuer: 'Cisco Networking Academy',
+    focus:
+      'Practical application of Artificial Intelligence and NLP concepts for analyzing customer reviews (offered via LNCT Group of College).',
+    issuedDate: 'May 25, 2026',
+    credentialId: '6390f3d3-b921-4599-ad61-111b16ba80c9',
+    pdfSrc: '/certificates/cisco-apply-ai.pdf',
+  },
+  {
+    title: 'Programming Fundamentals using Python - Part 1',
+    issuer: 'Infosys Springboard',
+    focus:
+      'Core Python programming fundamentals, control flow, problem-solving logic, and structured scripting.',
+    issuedDate: 'September 27, 2026',
+    pdfSrc: '/certificates/infosys-python.pdf',
   },
   {
     title: 'Data Analytics Essentials',
     issuer: 'Cisco',
-    focus: 'Data analysis foundations, data handling, and analytical interpretation.',
+    focus:
+      'Data analysis foundations, data handling, and analytical interpretation.',
   },
 ];
 
