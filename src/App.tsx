@@ -6,7 +6,7 @@ import { ContactSection } from './components/ContactSection';
 import { EducationSection } from './components/EducationSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { DiamondDivider } from './components/Motifs';
+import { LeetCodeSection } from './components/LeetCodeSection';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -17,19 +17,34 @@ export function App() {
   const [animationsPaused, setAnimationsPaused] = useState(false);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
+    const root = document.documentElement;
+    if (isDark) {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
   }, [isDark]);
 
-  const handleToggleTheme = (x: number, y: number) => {
-    document.documentElement.style.setProperty('--reveal-x', `${x}px`);
-    document.documentElement.style.setProperty('--reveal-y', `${y}px`);
+  useEffect(() => {
+    const root = document.documentElement;
+    if (animationsPaused) {
+      root.classList.add('animations-paused');
+    } else {
+      root.classList.remove('animations-paused');
+    }
+  }, [animationsPaused]);
 
-    const docWithTransition = document as Document & {
+  const handleToggleTheme = (x: number, y: number) => {
+    const root = document.documentElement;
+    root.style.setProperty('--reveal-x', `${x}px`);
+    root.style.setProperty('--reveal-y', `${y}px`);
+
+    const doc = document as Document & {
       startViewTransition?: (cb: () => void) => void;
     };
 
-    if (docWithTransition.startViewTransition) {
-      docWithTransition.startViewTransition(() => {
+    if (doc.startViewTransition) {
+      doc.startViewTransition(() => {
         setIsDark((prev) => !prev);
       });
     } else {
@@ -38,29 +53,23 @@ export function App() {
   };
 
   return (
-    <div className={`min-h-screen ${animationsPaused ? 'animations-paused' : ''}`}>
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)] transition-colors duration-200">
       <SocialRail />
       <Navbar
         isDark={isDark}
         onToggleTheme={handleToggleTheme}
         animationsPaused={animationsPaused}
-        onToggleAnimations={() => setAnimationsPaused((p) => !p)}
+        onToggleAnimations={() => setAnimationsPaused((prev) => !prev)}
       />
       <main>
         <Hero animationsPaused={animationsPaused} />
-        <DiamondDivider />
         <ProjectsSection />
-        <DiamondDivider />
+        <LeetCodeSection />
         <SkillsSection />
-        <DiamondDivider />
         <AboutSection />
-        <DiamondDivider />
         <EducationSection />
-        <DiamondDivider />
         <CertificationsSection />
-        <DiamondDivider />
         <CodingProfilesSection />
-        <DiamondDivider />
         <ContactSection />
       </main>
       <Footer />

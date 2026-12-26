@@ -60,6 +60,8 @@ export const PERSONAL_INFO = {
   githubHandle: 'jay5767',
   leetcode: 'https://leetcode.com/u/jaypandey2025/',
   leetcodeHandle: 'jaypandey2025',
+  gfg: 'https://www.geeksforgeeks.org/profile/ashutoshpandey0905',
+  gfgHandle: 'ashutoshpandey0905',
   linkedin: 'https://www.linkedin.com/in/ashutosh-pandey-482924451/',
   linkedinHandle: 'ashutosh-pandey-482924451',
   /**
@@ -175,8 +177,14 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['Python', 'OpenCV', 'MediaPipe', 'InsightFace', 'ONNX Runtime', 'Flask', 'Streamlit', 'Ollama'],
     liveUrl: 'https://multimodal-attendence-agent-by-ashu.vercel.app/',
     githubUrl: 'https://github.com/jay5767/multimodal-attendence-agent-by-AshutoshPandey',
-    screenshots: [],
-    screenshotNote: 'Add screenshots to public/screenshots/ai-classroom-attendance/ to display the cover and gallery.',
+    screenshots: [
+      {
+        src: '/screenshots/ai-classroom-attendance/cover.png',
+        alt: 'Multimodal Attendance & Engagement Agent live interface',
+        caption: 'Multimodal Attendance & Engagement Agent — Live Web Interface',
+      },
+    ],
+    screenshotNote: 'Add additional screenshots to public/screenshots/ai-classroom-attendance/.',
   },
   {
     id: 'ragnarok',
@@ -199,8 +207,14 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'Vitest', 'Playwright'],
     liveUrl: 'https://ragnarok-jay.onrender.com/',
     githubUrl: 'https://github.com/jay5767/ragnarok-the-realm-of-rivals',
-    screenshots: [],
-    screenshotNote: 'Add screenshots to public/screenshots/ragnarok/ to showcase gameplay and lobby views.',
+    screenshots: [
+      {
+        src: '/screenshots/ragnarok/cover.png',
+        alt: 'RAGNAROK – The Realm of Rivals live multiplayer lobby',
+        caption: 'RAGNAROK – The Realm of Rivals',
+      },
+    ],
+    screenshotNote: 'Add additional screenshots to public/screenshots/ragnarok/.',
   },
   {
     id: 'omnivision-ai',
@@ -219,8 +233,14 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['React 18', 'TypeScript', 'Tailwind CSS', 'MediaPipe Tasks Vision', 'WebGL / WASM'],
     liveUrl: 'https://vision-detection-studio.vercel.app',
     githubUrl: 'https://github.com/jay5767/vision-detection-studio',
-    screenshots: [],
-    screenshotNote: 'Add screenshots to public/screenshots/omnivision-ai/ to showcase detection modes.',
+    screenshots: [
+      {
+        src: '/screenshots/omnivision-ai/cover.png',
+        alt: 'OmniVision AI — MediaPipe Multi-Task Vision Studio',
+        caption: 'OmniVision AI — MediaPipe Vision Studio',
+      },
+    ],
+    screenshotNote: 'Add additional screenshots to public/screenshots/omnivision-ai/.',
   },
   {
     id: 'netsage-ai',
@@ -238,8 +258,14 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['TypeScript', 'React', 'Applied AI', 'Cisco Packet Tracer'],
     liveUrl: 'https://netstage-ai-chi.vercel.app',
-    screenshots: [],
-    screenshotNote: 'Add screenshots to public/screenshots/netsage-ai/ to showcase the diagnostic dashboard.',
+    screenshots: [
+      {
+        src: '/screenshots/netsage-ai/cover.png',
+        alt: 'NetSage AI — Network Troubleshooting Assistant dashboard',
+        caption: 'NetSage AI — Applied AI Network Troubleshooting Dashboard',
+      },
+    ],
+    screenshotNote: 'Add additional screenshots to public/screenshots/netsage-ai/.',
   },
   {
     id: 'dhartione',
@@ -291,9 +317,82 @@ export const CODING_PROFILES = [
     description: 'Data Structures & Algorithms practice in Java with focus on intuition & complexity.',
   },
   {
+    name: 'GeeksforGeeks',
+    handle: 'ashutoshpandey0905',
+    url: 'https://www.geeksforgeeks.org/profile/ashutoshpandey0905',
+    description: 'DSA problem-solving, core CS fundamentals, and coding practice.',
+  },
+  {
     name: 'LinkedIn',
     handle: 'ashutosh-pandey-482924451',
     url: 'https://www.linkedin.com/in/ashutosh-pandey-482924451/',
     description: 'Academic milestones, certifications, and professional network.',
   },
 ];
+
+export interface DsaTopicItem {
+  topic: string;
+  patterns: string[];
+  complexityFocus: string;
+}
+
+export const LEETCODE_DATA = {
+  username: 'jaypandey2025',
+  profileUrl: 'https://leetcode.com/u/jaypandey2025/',
+  primaryLanguage: 'Java',
+  secondaryLanguage: 'Python',
+  methodology: [
+    {
+      step: '01',
+      title: 'Core Intuition',
+      detail: 'Identify invariants, state transitions, and constraints before writing code.',
+    },
+    {
+      step: '02',
+      title: 'Manual Dry Run',
+      detail: 'Trace edge cases (empty, single, duplicates, overflow) on paper first.',
+    },
+    {
+      step: '03',
+      title: 'Complexity Proof',
+      detail: 'Verify optimal Time O(·) and Space O(·) trade-offs against constraints.',
+    },
+    {
+      step: '04',
+      title: 'Clean Java Code',
+      detail: 'Write modular, readable solutions using standard Java Collections.',
+    },
+  ],
+  topics: [
+    {
+      topic: 'Arrays, Two Pointers & Sliding Window',
+      patterns: ['Prefix Sums', 'Kadane', 'Variable Window', 'Fast/Slow Pointers'],
+      complexityFocus: 'O(n) time · O(1) space',
+    },
+    {
+      topic: 'Binary Search & Sorting',
+      patterns: ['Search on Answer', 'Rotated Arrays', 'Lower/Upper Bound'],
+      complexityFocus: 'O(log n) · Monotonic predicates',
+    },
+    {
+      topic: 'Recursion & Backtracking',
+      patterns: ['Subsets / Permutations', 'Decision Trees', 'Pruning'],
+      complexityFocus: 'State-space exploration',
+    },
+    {
+      topic: 'Trees, Graphs & BFS / DFS',
+      patterns: ['Traversals', 'LCA', 'Shortest Path', 'Topological Sort'],
+      complexityFocus: 'O(V + E) graph modeling',
+    },
+    {
+      topic: 'Stacks, Queues & Priority Queues',
+      patterns: ['Monotonic Stack', 'Top-K Heaps', 'Sliding Window Max'],
+      complexityFocus: 'O(n log k) · Amortized O(1)',
+    },
+    {
+      topic: 'Dynamic Programming & Greedy',
+      patterns: ['Memoization', '1D/2D Tabulation', 'Interval Scheduling'],
+      complexityFocus: 'Optimal substructure',
+    },
+  ] as DsaTopicItem[],
+};

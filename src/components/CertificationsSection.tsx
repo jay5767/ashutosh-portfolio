@@ -1,44 +1,44 @@
 import { Award } from 'lucide-react';
 import { CERTIFICATIONS } from '../data/portfolioData';
-import { CornerBrackets } from './Motifs';
 import { SectionHeading } from './SectionHeading';
 
 export function CertificationsSection() {
   return (
-    <section id="certifications" className="mx-auto max-w-[1024px] px-4 py-12 sm:px-6">
-      <SectionHeading title="certifications" />
+    <section
+      id="certifications"
+      className="border-b border-[var(--border)]/70 bg-[var(--secondary)]/45 py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="06 // Verified Credentials"
+          title="certifications"
+          subtitle="Industry virtual internships and technical credentials."
+        />
 
-      <div className="grid gap-5 md:grid-cols-3">
-        {CERTIFICATIONS.map((cert) => (
-          <CornerBrackets key={cert.title} className="flex flex-col justify-between p-5">
-            <div>
-              <div className="mb-3 flex items-center justify-between gap-2">
-                <Award className="h-5 w-5 text-[var(--purple)]" />
-                <span className="border border-[var(--border)]/50 px-2.5 py-0.5 text-[11px] text-[var(--tertiary)]">
+        <div className="grid gap-5 md:grid-cols-3">
+          {CERTIFICATIONS.map((cert) => (
+            <div
+              key={cert.title}
+              className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--purple)]/70"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--purple)]/40 bg-[var(--accent-soft)] text-[var(--purple)]">
+                  <Award className="h-4 w-4" />
+                </div>
+                <span className="font-mono rounded border border-[var(--border)] bg-[var(--surface-elevated)] px-2.5 py-0.5 text-xs text-[var(--primary)]">
                   {cert.issuer}
                 </span>
               </div>
 
-              <h3 className="text-base font-semibold text-[var(--tertiary)]">{cert.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--primary)]">{cert.focus}</p>
+              <h3 className="font-display mt-4 text-base font-bold text-[var(--tertiary)]">
+                {cert.title}
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--foreground)]">
+                {cert.focus}
+              </p>
             </div>
-
-            {cert.imageSrc ? (
-              <div className="mt-4 overflow-hidden border border-[var(--border)]/50">
-                <img
-                  src={cert.imageSrc}
-                  alt={`${cert.title} certificate`}
-                  className="h-36 w-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-            ) : (
-              <div className="mt-4 border border-dashed border-[var(--border)]/40 px-3 py-2 text-[11px] text-[var(--primary)]/80">
-                Certificate image slot ready (<code className="text-[var(--purple)]">imageSrc</code>)
-              </div>
-            )}
-          </CornerBrackets>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

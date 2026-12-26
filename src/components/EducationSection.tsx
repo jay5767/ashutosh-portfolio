@@ -1,48 +1,59 @@
 import { GraduationCap } from 'lucide-react';
 import { EDUCATION } from '../data/portfolioData';
-import { CornerBrackets } from './Motifs';
 import { SectionHeading } from './SectionHeading';
 
 export function EducationSection() {
   return (
-    <section id="education" className="mx-auto max-w-[1024px] px-4 py-12 sm:px-6">
-      <SectionHeading title="education" />
+    <section id="education" className="border-b border-[var(--border)]/70 py-16 sm:py-24">
+      <div className="mx-auto max-w-[1160px] px-4 sm:px-6">
+        <SectionHeading
+          eyebrow="05 // Academic Timeline"
+          title="education"
+          subtitle="Formal computer science education and academic milestones."
+        />
 
-      <div className="space-y-4">
-        {EDUCATION.map((edu, index) => (
-          <CornerBrackets key={`${edu.institution}-${edu.degree}`} className="p-5 sm:p-6">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-              <div className="flex items-start gap-3.5">
-                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[var(--purple)]" />
-                <div>
-                  <p className="text-xs text-[var(--purple)]">{edu.period}</p>
-                  <h3 className="mt-1 text-base font-semibold text-[var(--tertiary)]">
-                    {edu.degree}
-                  </h3>
-                  <p className="mt-1 text-xs text-[var(--primary)] sm:text-sm">
-                    {edu.institution}
-                  </p>
-                  {edu.details && (
-                    <p className="mt-2 text-xs text-[var(--primary)]/85">{edu.details}</p>
-                  )}
+        <div className="grid gap-5 md:grid-cols-3">
+          {EDUCATION.map((edu, index) => (
+            <div
+              key={`${edu.institution}-${edu.degree}`}
+              className="flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6 transition-colors hover:border-[var(--purple)]/70"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--purple)]/40 bg-[var(--accent-soft)] text-[var(--purple)]">
+                    <GraduationCap className="h-4 w-4" />
+                  </div>
+                  <span className="font-mono text-xs text-[var(--primary)]">
+                    0{index + 1}
+                  </span>
                 </div>
+
+                <h3 className="font-display mt-4 text-base font-bold text-[var(--tertiary)]">
+                  {edu.degree}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-[var(--purple)]">
+                  {edu.institution}
+                </p>
+                <p className="mt-1 font-mono text-xs text-[var(--primary)]">
+                  {edu.period}
+                </p>
+
+                {edu.details && (
+                  <p className="mt-3 text-xs leading-relaxed text-[var(--foreground)]">
+                    {edu.details}
+                  </p>
+                )}
               </div>
 
-              <div className="shrink-0 border border-[var(--border)]/50 bg-[var(--background)] px-3.5 py-2 text-left sm:text-right">
-                <p className="text-[10px] tracking-wider text-[var(--primary)] uppercase">
-                  {edu.scoreLabel}
-                </p>
-                <p
-                  className={`mt-0.5 text-lg font-bold ${
-                    index === 0 ? 'text-[var(--purple)]' : 'text-[var(--tertiary)]'
-                  }`}
-                >
+              <div className="mt-5 flex items-center justify-between border-t border-[var(--border)]/70 pt-3 font-mono text-xs">
+                <span className="text-[var(--primary)]">{edu.scoreLabel}</span>
+                <span className="font-bold text-[var(--tertiary)]">
                   {edu.scoreValue}
-                </p>
+                </span>
               </div>
             </div>
-          </CornerBrackets>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

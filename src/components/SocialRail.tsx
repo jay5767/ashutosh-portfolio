@@ -1,14 +1,14 @@
-import { Code, Mail } from 'lucide-react';
+import { Code2, Mail } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 
 export function SocialRail() {
   return (
     <aside
-      aria-label="Social links"
+      aria-label="Quick social links"
       className="fixed top-0 left-4 z-40 hidden flex-col items-center gap-3 xl:flex"
     >
-      <div className="h-36 w-px bg-[var(--primary)]/50" />
+      <div className="h-28 w-px bg-[var(--border)]" />
       <a
         href={PERSONAL_INFO.github}
         target="_blank"
@@ -17,7 +17,7 @@ export function SocialRail() {
         aria-label="GitHub"
         className="text-[var(--primary)] transition-colors hover:text-[var(--purple)]"
       >
-        <GithubIcon className="h-5 w-5" />
+        <GithubIcon className="h-4 w-4" />
       </a>
       <a
         href={PERSONAL_INFO.leetcode}
@@ -27,7 +27,17 @@ export function SocialRail() {
         aria-label="LeetCode"
         className="text-[var(--primary)] transition-colors hover:text-[var(--purple)]"
       >
-        <Code className="h-5 w-5" />
+        <Code2 className="h-4 w-4" />
+      </a>
+      <a
+        href={PERSONAL_INFO.gfg}
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GeeksforGeeks"
+        aria-label="GeeksforGeeks"
+        className="font-mono text-[11px] font-bold text-[var(--primary)] transition-colors hover:text-[var(--purple)]"
+      >
+        GFG
       </a>
       <a
         href={PERSONAL_INFO.linkedin}
@@ -37,7 +47,7 @@ export function SocialRail() {
         aria-label="LinkedIn"
         className="text-[var(--primary)] transition-colors hover:text-[var(--purple)]"
       >
-        <LinkedinIcon className="h-5 w-5" />
+        <LinkedinIcon className="h-4 w-4" />
       </a>
       <a
         href={`mailto:${PERSONAL_INFO.email}`}
@@ -45,7 +55,7 @@ export function SocialRail() {
         aria-label="Email"
         className="text-[var(--primary)] transition-colors hover:text-[var(--purple)]"
       >
-        <Mail className="h-5 w-5" />
+        <Mail className="h-4 w-4" />
       </a>
     </aside>
   );

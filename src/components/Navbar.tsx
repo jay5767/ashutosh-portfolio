@@ -5,9 +5,10 @@ import { CodeGearIcon } from './Motifs';
 
 const NAV_LINKS = [
   { label: 'home', href: '#home' },
-  { label: 'works', href: '#projects' },
+  { label: 'projects', href: '#projects' },
+  { label: 'leetcode', href: '#leetcode' },
   { label: 'skills', href: '#skills' },
-  { label: 'about-me', href: '#about' },
+  { label: 'about', href: '#about' },
   { label: 'contact', href: '#contact' },
 ];
 
@@ -38,7 +39,7 @@ export function Navbar({
       const sections = NAV_LINKS.map((l) => l.href.slice(1));
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
-        if (el && el.getBoundingClientRect().top <= 140) {
+        if (el && el.getBoundingClientRect().top <= 160) {
           setActiveHash(`#${sections[i]}`);
           break;
         }
@@ -51,25 +52,28 @@ export function Navbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)]/30 bg-[var(--background)]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-[1024px] items-center justify-between px-4 py-4 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)]/70 bg-[var(--background)]/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-[1160px] items-center justify-between px-4 py-3.5 sm:px-6">
         <a
           href="#home"
           className="flex items-center gap-2.5 text-base font-bold text-[var(--tertiary)] transition-opacity hover:opacity-85"
         >
-          <CodeGearIcon size={24} className="animate-gear" />
-          <span>{PERSONAL_INFO.firstName}</span>
+          <CodeGearIcon size={22} className="animate-gear text-[var(--purple)]" />
+          <span className="font-mono tracking-tight">
+            {PERSONAL_INFO.githubHandle}
+            <span className="text-[var(--purple)]">.dev</span>
+          </span>
         </a>
 
         <div className="flex items-center gap-4">
-          <nav className="hidden items-center gap-6 md:flex" aria-label="Main navigation">
+          <nav className="hidden items-center gap-5 md:flex" aria-label="Main navigation">
             {NAV_LINKS.map((item) => {
               const isActive = activeHash === item.href;
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  className={`text-sm transition-colors hover:text-[var(--tertiary)] ${
+                  className={`font-mono text-xs transition-colors hover:text-[var(--tertiary)] lg:text-sm ${
                     isActive
                       ? 'border-b-2 border-[var(--purple)] pb-0.5 font-semibold text-[var(--tertiary)]'
                       : 'text-[var(--primary)]'
@@ -84,7 +88,7 @@ export function Navbar({
               <a
                 href={PERSONAL_INFO.resumeUrl}
                 download
-                className="inline-flex items-center gap-1.5 border border-[var(--purple)] px-3 py-1 text-xs font-medium text-[var(--tertiary)] transition-colors hover:bg-[var(--purple)]/15"
+                className="font-mono inline-flex items-center gap-1.5 rounded border border-[var(--purple)] px-3 py-1 text-xs font-medium text-[var(--tertiary)] transition-colors hover:bg-[var(--accent-soft)]"
               >
                 <Download className="h-3.5 w-3.5" />
                 resume
@@ -92,14 +96,13 @@ export function Navbar({
             )}
           </nav>
 
-          {/* Pause ambient animations & Theme switcher buttons */}
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onToggleAnimations}
               title={animationsPaused ? 'Resume animations' : 'Pause background animations'}
               aria-label={animationsPaused ? 'Resume animations' : 'Pause background animations'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)]/50 text-[var(--primary)] transition-colors hover:border-[var(--purple)] hover:text-[var(--tertiary)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] transition-colors hover:border-[var(--purple)] hover:text-[var(--tertiary)]"
             >
               {animationsPaused ? (
                 <Play className="h-3.5 w-3.5" />
@@ -116,7 +119,7 @@ export function Navbar({
               }}
               title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
               aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border)]/50 text-[var(--primary)] transition-colors hover:border-[var(--purple)] hover:text-[var(--tertiary)]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--primary)] transition-colors hover:border-[var(--purple)] hover:text-[var(--tertiary)]"
             >
               {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
             </button>
@@ -124,7 +127,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-8 w-8 items-center justify-center border border-[var(--border)]/50 text-[var(--tertiary)] md:hidden"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] text-[var(--tertiary)] md:hidden"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
@@ -134,7 +137,7 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Scroll progress bar along bottom edge of sticky header */}
+      {/* Scroll progress bar */}
       <div className="h-[2px] w-full bg-transparent">
         <div
           className="h-full bg-[var(--purple)] transition-[width] duration-75"
@@ -144,7 +147,7 @@ export function Navbar({
 
       {mobileOpen && (
         <nav
-          className="border-t border-[var(--border)]/30 bg-[var(--secondary)] px-4 py-4 md:hidden"
+          className="border-t border-[var(--border)] bg-[var(--secondary)] px-4 py-4 md:hidden"
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-3">
@@ -153,7 +156,7 @@ export function Navbar({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-1 text-base text-[var(--primary)] hover:text-[var(--tertiary)]"
+                className="font-mono py-1 text-sm text-[var(--primary)] hover:text-[var(--tertiary)]"
               >
                 <span className="text-[var(--purple)]">#</span>
                 {item.label}
@@ -164,7 +167,7 @@ export function Navbar({
                 href={PERSONAL_INFO.resumeUrl}
                 download
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex w-fit items-center gap-2 border border-[var(--purple)] px-3 py-1.5 text-sm text-[var(--tertiary)]"
+                className="font-mono inline-flex w-fit items-center gap-2 rounded border border-[var(--purple)] px-3 py-1.5 text-sm text-[var(--tertiary)]"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
