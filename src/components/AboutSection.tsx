@@ -4,18 +4,18 @@ import { SectionHeading } from './SectionHeading';
 
 export function AboutSection() {
   return (
-    <section id="about" className="border-b border-zinc-800/80 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="about" className="border-y border-zinc-800 bg-black py-20 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         <SectionHeading
           eyebrow="01 · About Me"
-          title="Engineering with Intuition & Purpose"
+          title="ABOUT"
           subtitle="Focused on AI/ML, Generative AI, and Python backend systems—grounded in strong computer science fundamentals."
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-5 rounded-2xl border border-zinc-800/90 bg-[#101017] p-6 sm:p-8 lg:col-span-7">
-            <p className="text-base leading-relaxed text-zinc-300">{ABOUT_TEXT.intro}</p>
-            <p className="text-base leading-relaxed text-zinc-400">{ABOUT_TEXT.approach}</p>
+          <div className="space-y-6 border border-zinc-800 bg-[#0b0b0f] p-6 sm:p-8 lg:col-span-7">
+            <p className="font-editorial text-base leading-relaxed text-zinc-200">{ABOUT_TEXT.intro}</p>
+            <p className="font-editorial text-sm leading-relaxed text-zinc-400 sm:text-base">{ABOUT_TEXT.approach}</p>
 
             <div className="pt-2">
               <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-purple-300 uppercase">
@@ -36,20 +36,20 @@ export function AboutSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#101017] p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between border border-zinc-800 bg-white p-6 text-black sm:p-8 lg:col-span-5">
             <div>
-              <div className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-purple-300 uppercase">
-                <Sparkles className="h-4 w-4 text-purple-400" />
+              <div className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-purple-700 uppercase">
+                <Sparkles className="h-4 w-4 text-purple-600" />
                 <span>Core Soft Skills</span>
               </div>
-              <p className="mb-5 text-sm text-zinc-400">
+              <p className="font-editorial mb-5 text-sm text-zinc-700">
                 Attributes I bring to collaborative engineering teams, hackathons, and continuous technical learning.
               </p>
               <div className="flex flex-wrap gap-2.5">
                 {ABOUT_TEXT.softSkills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-lg border border-zinc-800 bg-zinc-900/90 px-3.5 py-2 text-sm font-medium text-zinc-200 transition-colors hover:border-purple-500/40"
+                    className="font-editorial border border-zinc-300 bg-zinc-100 px-3.5 py-2 text-sm font-medium text-black"
                   >
                     {skill}
                   </span>
@@ -57,10 +57,12 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="mt-8 rounded-xl border border-purple-500/20 bg-purple-500/5 p-4">
-              <p className="font-mono text-xs text-purple-300">DSA &amp; Problem-Solving Philosophy</p>
-              <p className="mt-1.5 text-sm text-zinc-400">
-                Primary DSA language: <span className="font-medium text-zinc-200">Java</span> — emphasizing intuition, step-by-step dry runs, and time/space complexity analysis.
+            <div className="mt-8 border border-purple-300 bg-purple-50 p-4">
+              <p className="font-mono text-xs font-semibold text-purple-800">
+                DSA &amp; Problem-Solving Philosophy
+              </p>
+              <p className="mt-1.5 text-sm text-zinc-700">
+                Primary DSA language: <span className="font-semibold text-black">Java</span> — emphasizing intuition, step-by-step dry runs, and time/space complexity analysis.
               </p>
             </div>
           </div>

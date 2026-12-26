@@ -17,33 +17,33 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="bg-black py-20 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         <SectionHeading
-          eyebrow="07 · Contact"
-          title="Let&apos;s Connect"
+          eyebrow="07 · Get In Touch"
+          title="CONTACT"
           subtitle="Open to software engineering internships, AI/ML collaborations, and meaningful technical conversations."
         />
 
-        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-zinc-800/90 bg-gradient-to-br from-[#101017] via-[#101017] to-[#171126] p-7 sm:flex-row sm:items-center sm:p-10">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-purple-300">
-              <Mail className="h-4 w-4 text-purple-400" />
+        <div className="grid overflow-hidden border border-zinc-800 md:grid-cols-12">
+          <div className="bg-white p-8 text-black sm:p-10 md:col-span-7">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-purple-700 uppercase">
+              <Mail className="h-4 w-4" />
               <span>Direct Email</span>
             </div>
-            <p className="mt-2 font-mono text-lg font-medium text-white sm:text-xl">
+            <p className="font-mono mt-3 text-lg font-semibold text-black sm:text-2xl">
               {PERSONAL_INFO.email}
             </p>
-            <p className="mt-2 max-w-md text-sm text-zinc-400">
-              LNCT Bhopal – Main Campus · B.Tech CSE (AI &amp; ML), Class of{' '}
+            <p className="font-editorial mt-3 max-w-md text-sm text-zinc-700">
+              {PERSONAL_INFO.college} · B.Tech CSE (AI &amp; ML), Class of{' '}
               {PERSONAL_INFO.graduationYear}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4 bg-[#0b0b0f] p-8 sm:p-10 md:col-span-5 md:justify-end">
             <a
               href={`mailto:${PERSONAL_INFO.email}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
+              className="font-editorial inline-flex items-center gap-2 bg-purple-600 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-purple-500"
             >
               <Send className="h-4 w-4" />
               Send Email
@@ -51,7 +51,7 @@ export function ContactSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900/90 px-4 py-3 text-sm font-medium text-zinc-200 transition-colors hover:border-purple-500/50 hover:text-white"
+              className="font-editorial inline-flex items-center gap-2 border border-zinc-700 bg-black px-5 py-3.5 text-sm font-medium text-white transition-colors hover:border-purple-500"
             >
               {copied ? (
                 <>

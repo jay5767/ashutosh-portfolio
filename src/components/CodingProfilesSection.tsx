@@ -11,11 +11,11 @@ const PROFILE_ICON = {
 
 export function CodingProfilesSection() {
   return (
-    <section id="coding-profiles" className="border-b border-zinc-800/80 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <section id="coding-profiles" className="border-b border-zinc-800 bg-black py-20 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
         <SectionHeading
-          eyebrow="06 · Coding Profiles"
-          title="Repositories, DSA &amp; Network"
+          eyebrow="06 · Repositories & DSA"
+          title="PROFILES"
           subtitle="Follow my code, problem-solving practice, and professional updates."
         />
 
@@ -29,20 +29,20 @@ export function CodingProfilesSection() {
                 href={profile.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between rounded-2xl border border-zinc-800/90 bg-[#101017] p-6 transition-all hover:-translate-y-0.5 hover:border-purple-500/50"
+                className="group flex flex-col justify-between border border-zinc-800 bg-[#0b0b0f] p-6 transition-all hover:-translate-y-0.5 hover:border-purple-500"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300">
+                    <div className="flex h-11 w-11 items-center justify-center border border-purple-500/40 bg-purple-500/10 text-purple-300">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-5 w-5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-300" />
+                    <ArrowUpRight className="h-5 w-5 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-purple-400" />
                   </div>
 
-                  <h3 className="mt-5 text-lg font-semibold text-white">
+                  <h3 className="font-editorial mt-5 text-lg font-semibold text-white">
                     {profile.name}
                   </h3>
-                  <p className="font-mono text-xs text-purple-300">{profile.handle}</p>
+                  <p className="font-mono text-xs text-purple-400">{profile.handle}</p>
                   <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
                     {profile.description}
                   </p>

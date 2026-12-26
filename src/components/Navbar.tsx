@@ -5,10 +5,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
-  { label: 'Education', href: '#education' },
-  { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Certifications', href: '#certifications' },
+  { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -16,23 +14,23 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800/80 bg-[#09090d]/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 border-b border-zinc-800/40 bg-gradient-to-r from-white from-50% to-black to-50% max-md:bg-black max-md:from-black max-md:to-black">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 sm:px-10">
+        {/* Left side (sits on white on desktop, black on mobile) */}
         <a
           href="#home"
-          className="group flex items-center gap-2.5 text-lg tracking-tight text-white transition-colors"
+          className="font-display text-lg tracking-tight text-white transition-opacity hover:opacity-80 md:text-black md:text-2xl"
         >
-          <span className="font-display text-xl text-white group-hover:text-purple-300 transition-colors">
-            {PERSONAL_INFO.name}
-          </span>
+          {PERSONAL_INFO.name}
         </a>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        {/* Right side (sits on black) */}
+        <nav className="hidden items-center gap-10 md:flex" aria-label="Main navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="font-editorial text-sm font-medium text-zinc-300 transition-colors hover:text-purple-300"
+              className="font-editorial text-lg font-medium tracking-tight text-white transition-colors hover:text-purple-400"
             >
               {item.label}
             </a>
@@ -41,7 +39,7 @@ export function Navbar() {
             <a
               href={PERSONAL_INFO.resumeUrl}
               download
-              className="inline-flex items-center gap-2 rounded-lg border border-purple-500/40 bg-purple-500/15 px-3.5 py-1.5 text-sm font-medium text-purple-200 transition-colors hover:bg-purple-500/25"
+              className="font-editorial inline-flex items-center gap-2 border border-white/40 bg-white px-4 py-1.5 text-sm font-semibold text-black transition-colors hover:bg-purple-400 hover:text-black"
             >
               <Download className="h-4 w-4" />
               Resume
@@ -52,7 +50,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-zinc-800 p-2 text-zinc-300 hover:border-purple-500/50 hover:text-white md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-zinc-700 p-2 text-white hover:border-purple-400 md:hidden"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -62,7 +60,7 @@ export function Navbar() {
 
       {mobileOpen && (
         <nav
-          className="border-t border-zinc-800/80 bg-[#0d0d14] px-4 py-4 md:hidden"
+          className="border-t border-zinc-800 bg-black px-6 py-4 md:hidden"
           aria-label="Mobile navigation"
         >
           <div className="flex flex-col gap-3">
@@ -71,7 +69,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="font-editorial rounded-md px-2 py-1.5 text-sm font-medium text-zinc-300 transition-colors hover:bg-zinc-800/60 hover:text-purple-300"
+                className="font-editorial py-1.5 text-base font-medium text-zinc-200 hover:text-purple-400"
               >
                 {item.label}
               </a>
@@ -81,7 +79,7 @@ export function Navbar() {
                 href={PERSONAL_INFO.resumeUrl}
                 download
                 onClick={() => setMobileOpen(false)}
-                className="inline-flex items-center gap-2 rounded-lg border border-purple-500/40 bg-purple-500/15 px-3 py-2 text-sm font-medium text-purple-200"
+                className="font-editorial inline-flex w-fit items-center gap-2 bg-white px-4 py-2 text-sm font-semibold text-black"
               >
                 <Download className="h-4 w-4" />
                 Download Resume
