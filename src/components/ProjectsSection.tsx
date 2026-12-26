@@ -122,7 +122,7 @@ export function ProjectsSection() {
                 {/* Screenshot Cover */}
                 {project.screenshots.length > 0 && (
                   <div
-                    className={`border-b border-[var(--border)]/70 bg-black/30 ${
+                    className={`flex items-center justify-center border-b border-[var(--border)]/70 bg-[#090b10] ${
                       isFeaturedWide ? 'md:col-span-6 md:border-r md:border-b-0' : ''
                     }`}
                   >
@@ -135,14 +135,12 @@ export function ProjectsSection() {
                           index: 0,
                         })
                       }
-                      className="group relative block h-full w-full overflow-hidden text-left"
+                      className="group relative block aspect-video w-full overflow-hidden text-left"
                     >
                       <img
                         src={project.screenshots[0].src}
                         alt={project.screenshots[0].alt}
-                        className={`w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] ${
-                          isFeaturedWide ? 'h-full min-h-[240px] max-h-[360px]' : 'aspect-video'
-                        }`}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                         loading="lazy"
                       />
                       <span className="font-mono absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded border border-[var(--purple)]/70 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] text-[var(--tertiary)] backdrop-blur-sm">
