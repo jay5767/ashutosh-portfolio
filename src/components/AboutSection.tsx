@@ -4,8 +4,6 @@ import { RevealOnScroll } from './RevealOnScroll';
 import { SectionHeading } from './SectionHeading';
 
 export function AboutSection({ paused = false }: { paused?: boolean }) {
-  const paragraphs = Array.isArray(ABOUT_TEXT) ? ABOUT_TEXT : [ABOUT_TEXT];
-
   return (
     <section
       id="about"
@@ -23,12 +21,24 @@ export function AboutSection({ paused = false }: { paused?: boolean }) {
           <RevealOnScroll direction="left" paused={paused}>
             <div className="space-y-5 font-mono text-sm leading-relaxed text-[var(--primary)] sm:text-[15px]">
               <p className="text-[var(--tertiary)]">
-                Hello, I&apos;m {PERSONAL_INFO.name.split(' ')[0]}!
+                Hello, I&apos;m {PERSONAL_INFO.firstName}!
               </p>
 
-              {paragraphs.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
+              <p>{ABOUT_TEXT.intro}</p>
+              <p>{ABOUT_TEXT.approach}</p>
+
+              {ABOUT_TEXT.softSkills.length > 0 && (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  {ABOUT_TEXT.softSkills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="border border-[var(--border)]/70 bg-[var(--background)]/60 px-2.5 py-1 font-mono text-xs text-[var(--primary)]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <a
