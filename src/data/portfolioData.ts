@@ -275,6 +275,15 @@ export const CERTIFICATIONS: CertificationItem[] = [
     pdfSrc: '/certificates/infosys-python.pdf',
   },
   {
+    title: 'Introduction to Modern AI',
+    issuer: 'Cisco Networking Academy',
+    focus:
+      'Foundations of modern Artificial Intelligence concepts and applications (offered via LNCT Group of College).',
+    issuedDate: 'May 25, 2026',
+    credentialId: '50e8bc43-f414-4321-9001-ade84a859a62',
+    pdfSrc: '/certificates/cisco-modern-ai.pdf',
+  },
+  {
     title: 'Data Analytics Essentials',
     issuer: 'Cisco',
     focus:
