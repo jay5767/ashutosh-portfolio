@@ -1,56 +1,48 @@
 import { GraduationCap } from 'lucide-react';
 import { EDUCATION } from '../data/portfolioData';
+import { CornerBrackets } from './Motifs';
 import { SectionHeading } from './SectionHeading';
 
 export function EducationSection() {
   return (
-    <section id="education" className="border-b border-zinc-800 bg-black py-20 sm:py-28">
-      <div className="mx-auto max-w-[1440px] px-6 sm:px-10">
-        <SectionHeading
-          eyebrow="02 · Academic Background"
-          title="EDUCATION"
-          subtitle="Formal foundation in Computer Science Engineering with specialization in Artificial Intelligence & Machine Learning."
-        />
+    <section id="education" className="mx-auto max-w-[1024px] px-4 py-12 sm:px-6">
+      <SectionHeading title="education" />
 
-        <div className="space-y-4">
-          {EDUCATION.map((edu, index) => (
-            <article
-              key={`${edu.institution}-${edu.degree}`}
-              className="group border border-zinc-800 bg-[#0b0b0f] p-6 transition-colors hover:border-purple-500/50 sm:p-7"
-            >
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
-                <div className="flex items-start gap-4">
-                  <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center border border-purple-500/40 bg-purple-500/10 text-purple-300">
-                    <GraduationCap className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="font-mono text-xs text-zinc-400">{edu.period}</p>
-                    <h3 className="font-editorial mt-1 text-lg font-semibold text-white">
-                      {edu.degree}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-300">{edu.institution}</p>
-                    {edu.details && (
-                      <p className="mt-2.5 text-sm text-zinc-400">{edu.details}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="shrink-0 border border-zinc-800 bg-black px-4 py-2.5 text-left sm:text-right">
-                  <p className="font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
-                    {edu.scoreLabel}
+      <div className="space-y-4">
+        {EDUCATION.map((edu, index) => (
+          <CornerBrackets key={`${edu.institution}-${edu.degree}`} className="p-5 sm:p-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+              <div className="flex items-start gap-3.5">
+                <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[var(--purple)]" />
+                <div>
+                  <p className="text-xs text-[var(--purple)]">{edu.period}</p>
+                  <h3 className="mt-1 text-base font-semibold text-[var(--tertiary)]">
+                    {edu.degree}
+                  </h3>
+                  <p className="mt-1 text-xs text-[var(--primary)] sm:text-sm">
+                    {edu.institution}
                   </p>
-                  <p
-                    className={`font-editorial mt-0.5 text-xl font-bold ${
-                      index === 0 ? 'text-purple-400' : 'text-white'
-                    }`}
-                  >
-                    {edu.scoreValue}
-                  </p>
+                  {edu.details && (
+                    <p className="mt-2 text-xs text-[var(--primary)]/85">{edu.details}</p>
+                  )}
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
+
+              <div className="shrink-0 border border-[var(--border)]/50 bg-[var(--background)] px-3.5 py-2 text-left sm:text-right">
+                <p className="text-[10px] tracking-wider text-[var(--primary)] uppercase">
+                  {edu.scoreLabel}
+                </p>
+                <p
+                  className={`mt-0.5 text-lg font-bold ${
+                    index === 0 ? 'text-[var(--purple)]' : 'text-[var(--tertiary)]'
+                  }`}
+                >
+                  {edu.scoreValue}
+                </p>
+              </div>
+            </div>
+          </CornerBrackets>
+        ))}
       </div>
     </section>
   );
