@@ -284,6 +284,14 @@ export const CERTIFICATIONS: CertificationItem[] = [
     pdfSrc: '/certificates/cisco-modern-ai.pdf',
   },
   {
+    title: 'Cyber Security & AI/ML Training Program 2026',
+    issuer: 'MPSeDC · Dept. of Science & Technology, Govt. of MP',
+    focus:
+      'Hands-on training program on Cyber Security and AI/ML conducted at Sant Shiromani Ravidas Global Skills Park (SSRGSP), Bhopal.',
+    issuedDate: 'June 04–06, 2026',
+    imageSrc: '/certificates/mpsedc-cyber-aiml.jpg',
+  },
+  {
     title: 'Data Analytics Essentials',
     issuer: 'Cisco',
     focus:
