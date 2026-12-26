@@ -33,11 +33,11 @@ const FOCUS_CARDS = [
   },
   {
     id: 'applied-ai',
-    tag: 'Applied AI & UI/UX',
-    file: 'diagnostics.ts',
+    tag: 'Applied AI & Systems',
+    file: 'pipeline.py',
     summary:
-      'Combining deterministic rule checks with human-in-the-loop AI diagnostics (NetSage AI) and Figma interface design (DhartiOne).',
-    meta: 'Applied AI · Packet Tracer · Figma',
+      'Designing deterministic verification pipelines, local LLM integrations with Ollama, and clean developer interfaces in Figma and React.',
+    meta: 'Python · Ollama · Figma',
     sub: `Class of ${PERSONAL_INFO.graduationYear}`,
   },
 ];
@@ -203,7 +203,7 @@ export function Hero({ animationsPaused }: { animationsPaused: boolean }) {
               </div>
 
               {/* Tab selector */}
-              <div className="flex overflow-x-auto border-b border-[var(--border)] bg-[var(--surface-elevated)] px-2 pt-2">
+              <div className="no-scrollbar flex flex-wrap border-b border-[var(--border)] bg-[var(--surface-elevated)] px-2 pt-2">
                 {FOCUS_CARDS.map((card, idx) => (
                   <button
                     key={card.id}

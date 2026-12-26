@@ -71,7 +71,8 @@
 
 /* Custom thin purple scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 4px;
 }
 ::-webkit-scrollbar-track {
   background: var(--secondary);
@@ -79,6 +80,14 @@
 ::-webkit-scrollbar-thumb {
   background: var(--purple);
   border-radius: 9999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* View Transition circular reveal for theme toggle */
