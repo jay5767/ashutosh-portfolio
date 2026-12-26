@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
+import { ArrowUpRight, FileText, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { CodeGearIcon } from './Motifs';
 
@@ -87,11 +87,13 @@ export function Navbar({
             {PERSONAL_INFO.resumeUrl && (
               <a
                 href={PERSONAL_INFO.resumeUrl}
-                download
-                className="font-mono inline-flex items-center gap-1.5 rounded border border-[var(--purple)] px-3 py-1 text-xs font-medium text-[var(--tertiary)] transition-colors hover:bg-[var(--accent-soft)]"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group font-mono inline-flex items-center gap-1.5 rounded border border-[var(--purple)] px-3 py-1 text-xs font-medium text-[var(--tertiary)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-soft)] hover:shadow-[0_0_14px_rgba(199,120,221,0.28)]"
               >
-                <Download className="h-3.5 w-3.5" />
+                <FileText className="h-3.5 w-3.5 text-[var(--purple)] transition-transform duration-300 group-hover:scale-110" />
                 resume
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--purple)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             )}
           </nav>
@@ -165,12 +167,14 @@ export function Navbar({
             {PERSONAL_INFO.resumeUrl && (
               <a
                 href={PERSONAL_INFO.resumeUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setMobileOpen(false)}
-                className="font-mono inline-flex w-fit items-center gap-2 rounded border border-[var(--purple)] px-3 py-1.5 text-sm text-[var(--tertiary)]"
+                className="group font-mono inline-flex w-fit items-center gap-2 rounded border border-[var(--purple)] px-3 py-1.5 text-sm text-[var(--tertiary)] transition-all duration-300 hover:bg-[var(--accent-soft)]"
               >
-                <Download className="h-4 w-4" />
-                Download Resume
+                <FileText className="h-4 w-4 text-[var(--purple)]" />
+                View Resume
+                <ArrowUpRight className="h-4 w-4 text-[var(--purple)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
             )}
           </div>

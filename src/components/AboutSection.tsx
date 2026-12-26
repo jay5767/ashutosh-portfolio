@@ -43,9 +43,12 @@ export function AboutSection({ paused = false }: { paused?: boolean }) {
                     href={PERSONAL_INFO.resumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-[var(--border)] px-5 py-2.5 font-mono text-sm font-medium text-[var(--primary)] transition-colors hover:border-[var(--purple)] hover:text-[var(--tertiary)]"
+                    className="group inline-flex items-center gap-2 border border-[var(--border)] px-5 py-2.5 font-mono text-sm font-medium text-[var(--primary)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[var(--purple)] hover:text-[var(--tertiary)] hover:shadow-[0_0_14px_rgba(199,120,221,0.2)]"
                   >
-                    Resume <span className="text-[var(--purple)]">~~&gt;</span>
+                    View Resume{' '}
+                    <span className="inline-block text-[var(--purple)] transition-transform duration-300 group-hover:translate-x-1">
+                      ~~&gt;
+                    </span>
                   </a>
                 )}
               </div>
