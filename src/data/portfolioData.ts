@@ -242,47 +242,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshotNote: 'Add additional screenshots to public/screenshots/omnivision-ai/.',
   },
-  {
-    id: 'netsage-ai',
-    title: 'NetSage AI — Network Troubleshooting Assistant',
-    subtitle: 'Applied AI + Deterministic Checks for Cisco Packet Tracer',
-    category: 'Applied AI & Networking',
-    status: 'Completed',
-    description:
-      'An applied AI and network troubleshooting dashboard built for Cisco Packet Tracer scenarios—combining deterministic rule checks with structured AI diagnosis and mandatory human-in-the-loop review.',
-    implementedFeatures: [
-      '32 realistic Cisco Packet Tracer network troubleshooting fault cases',
-      'Deterministic rule checker separating observable facts from AI-proposed explanations',
-      'Mandatory human reviewer workflow to accept, edit, or reject AI diagnoses',
-      'Structured evidence inspection, fault cards, and responsible-AI correction logs',
-    ],
-    techStack: ['TypeScript', 'React', 'Applied AI', 'Cisco Packet Tracer'],
-    liveUrl: 'https://netstage-ai-chi.vercel.app',
-    screenshots: [
-      {
-        src: '/screenshots/netsage-ai/cover.png',
-        alt: 'NetSage AI — Network Troubleshooting Assistant dashboard',
-        caption: 'NetSage AI — Applied AI Network Troubleshooting Dashboard',
-      },
-    ],
-    screenshotNote: 'Add additional screenshots to public/screenshots/netsage-ai/.',
-  },
-  {
-    id: 'dhartione',
-    title: 'DhartiOne – Land Governance Management System',
-    subtitle: 'Smart India Hackathon UI/UX Design',
-    category: 'UI/UX & Civic Tech',
-    status: 'Concept & UI/UX',
-    description:
-      'A Smart India Hackathon-related project focused on improving land governance through accessible, transparent digital workflows.',
-    implementedFeatures: [
-      'UI/UX design and user flow architecture',
-      'Figma-based interface design and component layout',
-    ],
-    techStack: ['Figma', 'UI/UX Design'],
-    screenshots: [],
-    screenshotNote: 'Add Figma exports or interface screenshots to public/screenshots/dhartione/.',
-  },
 ];
 
 export const CERTIFICATIONS: CertificationItem[] = [

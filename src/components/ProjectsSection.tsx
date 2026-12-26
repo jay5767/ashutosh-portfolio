@@ -13,7 +13,7 @@ import { PROJECTS, type ProjectItem, type ProjectScreenshot } from '../data/port
 import { GithubIcon } from './BrandIcons';
 import { SectionHeading } from './SectionHeading';
 
-const FILTERS = ['All', 'AI & ML', 'Full-Stack', 'UI/UX'] as const;
+const FILTERS = ['All', 'AI & ML', 'Full-Stack'] as const;
 type FilterType = (typeof FILTERS)[number];
 
 interface LightboxState {
@@ -26,7 +26,6 @@ function matchesFilter(project: ProjectItem, filter: FilterType): boolean {
   if (filter === 'All') return true;
   if (filter === 'AI & ML') return project.category.toLowerCase().includes('ai');
   if (filter === 'Full-Stack') return project.category.toLowerCase().includes('full-stack');
-  if (filter === 'UI/UX') return project.category.toLowerCase().includes('ui/ux');
   return true;
 }
 
