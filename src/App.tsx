@@ -9,6 +9,7 @@ import { Hero } from './components/Hero';
 import { LeetCodeSection } from './components/LeetCodeSection';
 import { Navbar } from './components/Navbar';
 import { ProjectsSection } from './components/ProjectsSection';
+import { RevealOnScroll } from './components/RevealOnScroll';
 import { SkillsSection } from './components/SkillsSection';
 import { SocialRail } from './components/SocialRail';
 
@@ -63,14 +64,30 @@ export function App() {
       />
       <main>
         <Hero animationsPaused={animationsPaused} />
-        <ProjectsSection />
-        <LeetCodeSection />
-        <SkillsSection />
-        <AboutSection />
-        <EducationSection />
-        <CertificationsSection />
-        <CodingProfilesSection />
-        <ContactSection />
+        <RevealOnScroll paused={animationsPaused}>
+          <ProjectsSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <LeetCodeSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <SkillsSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <AboutSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <EducationSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <CertificationsSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <CodingProfilesSection />
+        </RevealOnScroll>
+        <RevealOnScroll paused={animationsPaused}>
+          <ContactSection />
+        </RevealOnScroll>
       </main>
       <Footer />
     </div>

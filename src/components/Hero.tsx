@@ -221,7 +221,7 @@ export function Hero({ animationsPaused }: { animationsPaused: boolean }) {
               </div>
 
               {/* Card body */}
-              <div className="p-5 sm:p-6">
+              <div key={activeCard.id} className="animate-tab-in p-5 sm:p-6">
                 <div className="mb-3 inline-flex items-center gap-1.5 rounded bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--purple)]">
                   <Sparkles className="h-3.5 w-3.5" />
                   {activeCard.tag}
