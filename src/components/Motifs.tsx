@@ -2,11 +2,14 @@ import type { ReactNode } from 'react';
 
 export function CodeGearIcon({
   size = 24,
+  variant = 'solid',
   className = '',
 }: {
   size?: number;
+  variant?: 'solid' | 'outline';
   className?: string;
 }) {
+  const isSolid = variant === 'solid';
   return (
     <svg
       width={size}
@@ -18,16 +21,17 @@ export function CodeGearIcon({
     >
       <path
         d="M15.3 3.2h5.4l1.1 3.5c.9.3 1.8.6 2.6 1.1l3.3-1.6 3.8 3.8-1.6 3.3c.5.8.8 1.7 1.1 2.6l3.5 1.1v5.4l-3.5 1.1c-.3.9-.6 1.8-1.1 2.6l1.6 3.3-3.8 3.8-3.3-1.6c-.8.5-1.7.8-2.6 1.1l-1.1 3.5h-5.4l-1.1-3.5c-.9-.3-1.8-.6-2.6-1.1l-3.3 1.6-3.8-3.8 1.6-3.3c-.5-.8-.8-1.7-1.1-2.6L1.5 20.7v-5.4L5 14.2c.3-.9.6-1.8 1.1-2.6L4.5 8.3l3.8-3.8 3.3 1.6c.8-.5 1.7-.8 2.6-1.1l1.1-3.5Z"
+        fill={isSolid ? 'var(--purple)' : 'none'}
         stroke="var(--purple)"
         strokeWidth="1.7"
         strokeLinejoin="round"
       />
       <text
         x="18"
-        y="21"
+        y="21.5"
         textAnchor="middle"
-        fill="var(--tertiary)"
-        fontSize="10"
+        fill={isSolid ? 'var(--background)' : 'var(--tertiary)'}
+        fontSize="10.5"
         fontWeight="700"
         fontFamily="Fira Code, monospace"
       >
@@ -37,7 +41,7 @@ export function CodeGearIcon({
   );
 }
 
-export function OrbitingCodeGear({ size = 84 }: { size?: number }) {
+export function OrbitingCodeGear({ size = 108 }: { size?: number }) {
   return (
     <div
       className="relative inline-flex items-center justify-center"
@@ -47,8 +51,34 @@ export function OrbitingCodeGear({ size = 84 }: { size?: number }) {
       <div className="animate-orbit absolute inset-0 rounded-full border border-dashed border-[var(--border)]/60">
         <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-[var(--purple)]" />
       </div>
-      <CodeGearIcon size={Math.round(size * 0.56)} className="animate-gear" />
+      <CodeGearIcon size={Math.round(size * 0.62)} variant="solid" className="animate-gear" />
     </div>
+  );
+}
+
+export function WireframeDiamondBox({
+  size = 84,
+  withDiamond = true,
+  className = '',
+}: {
+  size?: number;
+  withDiamond?: boolean;
+  className?: string;
+}) {
+  return (
+    <CornerBrackets
+      className={`flex items-center justify-center bg-transparent ${className}`}
+    >
+      <div
+        className="flex items-center justify-center"
+        style={{ width: size, height: size }}
+        aria-hidden="true"
+      >
+        {withDiamond && (
+          <div className="animate-gear-reverse h-1/2 w-1/2 rotate-45 border border-dashed border-[var(--border)]/65" />
+        )}
+      </div>
+    </CornerBrackets>
   );
 }
 
@@ -69,14 +99,15 @@ export function DotGrid({
       aria-hidden="true"
     >
       {dots.map((_, idx) => {
-        const isPurple = idx % 7 === 0 || idx === rows * cols - 1;
+        const isPurple = idx % 6 === 0 || idx === rows * cols - 1 || idx === Math.floor((rows * cols) / 2);
         return (
           <span
             key={idx}
-            className="h-1.5 w-1.5 rounded-full"
+            className="animate-dot-pulse h-1.5 w-1.5 rounded-full"
             style={{
               backgroundColor: isPurple ? 'var(--purple)' : 'var(--primary)',
-              opacity: isPurple ? 0.9 : 0.45,
+              opacity: isPurple ? 0.95 : 0.45,
+              animationDelay: `${(idx % 5) * 0.25}s`,
             }}
           />
         );

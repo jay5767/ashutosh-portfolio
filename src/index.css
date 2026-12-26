@@ -134,12 +134,32 @@
   animation: slow-spin 14s linear infinite;
 }
 
+.animate-gear-reverse {
+  animation: slow-spin 18s linear infinite reverse;
+}
+
 .animate-orbit {
   animation: slow-spin 10s linear infinite;
 }
 
 .animate-cursor {
   animation: blink-cursor 1s steps(1) infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+}
+
+.animate-dot-pulse {
+  animation: dot-pulse 3.2s ease-in-out infinite;
 }
 
 @keyframes tab-fade-in {
@@ -158,16 +178,20 @@
 }
 
 .animations-paused .animate-gear,
+.animations-paused .animate-gear-reverse,
 .animations-paused .animate-orbit,
 .animations-paused .animate-cursor,
+.animations-paused .animate-dot-pulse,
 .animations-paused .animate-tab-in {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-gear,
+  .animate-gear-reverse,
   .animate-orbit,
-  .animate-cursor {
+  .animate-cursor,
+  .animate-dot-pulse {
     animation: none;
   }
 }

@@ -3,9 +3,24 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 interface RevealOnScrollProps {
   children: ReactNode;
   paused?: boolean;
+  direction?: 'up' | 'left' | 'right';
+  delayMs?: number;
+  className?: string;
 }
 
-export function RevealOnScroll({ children, paused = false }: RevealOnScrollProps) {
+const HIDDEN_OFFSET: Record<'up' | 'left' | 'right', string> = {
+  up: 'translate-y-8 opacity-0',
+  left: '-translate-x-10 opacity-0',
+  right: 'translate-x-10 opacity-0',
+};
+
+export function RevealOnScroll({
+  children,
+  paused = false,
+  direction = 'up',
+  delayMs = 0,
+  className = '',
+}: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -36,9 +51,10 @@ export function RevealOnScroll({ children, paused = false }: RevealOnScrollProps
   return (
     <div
       ref={ref}
-      className={`transition-all duration-700 ease-out ${
-        isShown ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
-      }`}
+      style={{ transitionDelay: `${delayMs}ms` }}
+      className={`transition-all duration-700 ease-out will-change-transform ${
+        isShown ? 'translate-x-0 translate-y-0 opacity-100' : HIDDEN_OFFSET[direction]
+      } ${className}`}
     >
       {children}
     </div>
