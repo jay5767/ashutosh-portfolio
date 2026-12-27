@@ -43,13 +43,11 @@ interface ProjectCoverPreviewProps {
 }
 
 function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
-  const [isHovered, setIsHovered] = useState(false);
-  const [isTouchActive, setIsTouchActive] = useState(false);
-  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const holdTimerRef = useRef<number | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
-  const hasLiveUrl = Boolean(project.liveUrl);
-  const showLive = hasLiveUrl && (isHovered || isTouchActive);
+  const hasVideo = Boolean(project.previewVideo);
 
   useEffect(() => {
     return () => {
@@ -66,33 +64,48 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
     }
   };
 
+  const startPreview = () => {
+    if (!hasVideo) return;
+    setIsPlaying(true);
+    const vid = videoRef.current;
+    if (vid) {
+      vid.currentTime = 0;
+      void vid.play().catch(() => {});
+    }
+  };
+
+  const stopPreview = () => {
+    clearHoldTimer();
+    setIsPlaying(false);
+    const vid = videoRef.current;
+    if (vid) {
+      vid.pause();
+      vid.currentTime = 0;
+    }
+  };
+
   const handleTouchStart = () => {
-    if (!hasLiveUrl) return;
+    if (!hasVideo) return;
     clearHoldTimer();
     holdTimerRef.current = window.setTimeout(() => {
-      setIsTouchActive(true);
-    }, 260);
+      startPreview();
+    }, 200);
   };
 
   return (
     <div
       className="group relative aspect-video w-full overflow-hidden select-none"
-      onMouseEnter={() => {
-        if (hasLiveUrl) setIsHovered(true);
-      }}
-      onMouseLeave={() => {
-        setIsHovered(false);
-        setIframeLoaded(false);
-      }}
+      onMouseEnter={startPreview}
+      onMouseLeave={stopPreview}
       onTouchStart={handleTouchStart}
       onTouchMove={clearHoldTimer}
-      onTouchEnd={clearHoldTimer}
-      onTouchCancel={clearHoldTimer}
+      onTouchEnd={stopPreview}
+      onTouchCancel={stopPreview}
       onContextMenu={(e) => {
-        if (hasLiveUrl && isTouchActive) e.preventDefault();
+        if (hasVideo) e.preventDefault();
       }}
     >
-      {/* Static Screenshot (always mounted underneath as instant fallback) */}
+      {/* Static Screenshot (shown when idle) */}
       <button
         type="button"
         onClick={onEnlarge}
@@ -107,63 +120,41 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
         />
       </button>
 
-      {/* Live Website Preview (mounted on desktop hover or mobile press-and-hold) */}
-      {showLive && project.liveUrl && (
-        <div className="absolute inset-0 z-10 overflow-hidden bg-[#090b10]">
-          <iframe
-            src={project.liveUrl}
-            title={`${project.title} live working preview`}
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-            onLoad={() => setIframeLoaded(true)}
-            className={`h-[200%] w-[200%] origin-top-left scale-50 border-0 transition-opacity duration-300 ${
-              iframeLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-          {!iframeLoaded && (
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#090b10]/70 backdrop-blur-[2px]">
-              <span className="font-mono inline-flex items-center gap-2 rounded border border-[var(--purple)]/70 bg-[var(--background)]/90 px-3 py-1.5 text-xs text-[var(--tertiary)]">
-                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
-                Loading live preview...
-              </span>
-            </div>
-          )}
-        </div>
+      {/* Recorded Working Demo Video (plays on desktop hover or mobile press-and-hold) */}
+      {hasVideo && project.previewVideo && (
+        <video
+          ref={videoRef}
+          src={project.previewVideo}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`${project.title} working demo video`}
+          className={`pointer-events-none absolute inset-0 z-10 h-full w-full bg-[#090b10] object-contain transition-opacity duration-300 ${
+            isPlaying ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
       )}
 
       {/* Top-left Status / Hint Pill */}
-      {hasLiveUrl && (
+      {hasVideo && (
         <div className="pointer-events-none absolute top-3 left-3 z-20">
-          {showLive ? (
+          {isPlaying ? (
             <span className="font-mono inline-flex items-center gap-1.5 rounded border border-emerald-500/60 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              LIVE PREVIEW
+              DEMO VIDEO
             </span>
           ) : (
             <span className="font-mono inline-flex items-center gap-1.5 rounded border border-[var(--border)]/80 bg-[var(--background)]/85 px-2.5 py-1 text-[11px] text-[var(--primary)] backdrop-blur-sm">
               <Radio className="h-3 w-3 text-[var(--purple)]" />
-              <span className="hidden sm:inline">Hover for live</span>
-              <span className="sm:hidden">Hold for live</span>
+              <span className="hidden sm:inline">Hover for video</span>
+              <span className="sm:hidden">Hold for video</span>
             </span>
           )}
         </div>
       )}
 
-      {/* Mobile Close Live Button */}
-      {isTouchActive && (
-        <button
-          type="button"
-          onClick={() => {
-            setIsTouchActive(false);
-            setIframeLoaded(false);
-          }}
-          className="font-mono absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded border border-[var(--purple)] bg-[var(--background)]/95 px-2.5 py-1 text-[11px] text-[var(--tertiary)] backdrop-blur-sm"
-        >
-          <X className="h-3 w-3 text-[var(--purple)]" />
-          Exit Live
-        </button>
-      )}
-
-      {/* Bottom-right Enlarge / Open Live Action */}
+      {/* Bottom-right Enlarge Action */}
       <button
         type="button"
         onClick={onEnlarge}

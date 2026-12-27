@@ -16,6 +16,7 @@ export interface ProjectItem {
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
+  previewVideo?: string;
   /**
    * Drop actual project screenshots into `public/screenshots/<project-id>/`
    * and list them here. The first entry is used as the cover image.
@@ -179,6 +180,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['Python', 'OpenCV', 'MediaPipe', 'InsightFace', 'ONNX Runtime', 'Flask', 'Streamlit', 'Ollama'],
     liveUrl: 'https://multimodal-attendence-agent-by-ashu.vercel.app/',
+    previewVideo: '/videos/ai-classroom-attendance.webm',
     githubUrl: 'https://github.com/jay5767/multimodal-attendence-agent-by-AshutoshPandey',
     screenshots: [
       {
@@ -209,6 +211,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'Vitest', 'Playwright'],
     liveUrl: 'https://ragnarok-jay.onrender.com/',
+    previewVideo: '/videos/ragnarok.webm',
     githubUrl: 'https://github.com/jay5767/ragnarok-the-realm-of-rivals',
     screenshots: [
       {
@@ -235,6 +238,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     techStack: ['React 18', 'TypeScript', 'Tailwind CSS', 'MediaPipe Tasks Vision', 'WebGL / WASM'],
     liveUrl: 'https://vision-detection-studio.vercel.app',
+    previewVideo: '/videos/omnivision-ai.webm',
     githubUrl: 'https://github.com/jay5767/vision-detection-studio',
     screenshots: [
       {
