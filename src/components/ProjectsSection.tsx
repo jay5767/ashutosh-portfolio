@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
   ChevronLeft,
@@ -7,6 +7,7 @@ import {
   ExternalLink,
   FolderGit2,
   Maximize2,
+  Radio,
   X,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem, type ProjectScreenshot } from '../data/portfolioData';
@@ -35,6 +36,145 @@ const STATUS_STYLE: Record<ProjectItem['status'], string> = {
   'Concept & UI/UX': 'border-amber-500/40 bg-amber-500/10 text-amber-400',
   'In Documentation': 'border-zinc-500/40 bg-zinc-500/10 text-zinc-400',
 };
+
+interface ProjectCoverPreviewProps {
+  project: ProjectItem;
+  onEnlarge: () => void;
+}
+
+function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isTouchActive, setIsTouchActive] = useState(false);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+  const holdTimerRef = useRef<number | null>(null);
+
+  const hasLiveUrl = Boolean(project.liveUrl);
+  const showLive = hasLiveUrl && (isHovered || isTouchActive);
+
+  useEffect(() => {
+    return () => {
+      if (holdTimerRef.current !== null) {
+        window.clearTimeout(holdTimerRef.current);
+      }
+    };
+  }, []);
+
+  const clearHoldTimer = () => {
+    if (holdTimerRef.current !== null) {
+      window.clearTimeout(holdTimerRef.current);
+      holdTimerRef.current = null;
+    }
+  };
+
+  const handleTouchStart = () => {
+    if (!hasLiveUrl) return;
+    clearHoldTimer();
+    holdTimerRef.current = window.setTimeout(() => {
+      setIsTouchActive(true);
+    }, 260);
+  };
+
+  return (
+    <div
+      className="group relative aspect-video w-full overflow-hidden select-none"
+      onMouseEnter={() => {
+        if (hasLiveUrl) setIsHovered(true);
+      }}
+      onMouseLeave={() => {
+        setIsHovered(false);
+        setIframeLoaded(false);
+      }}
+      onTouchStart={handleTouchStart}
+      onTouchMove={clearHoldTimer}
+      onTouchEnd={clearHoldTimer}
+      onTouchCancel={clearHoldTimer}
+      onContextMenu={(e) => {
+        if (hasLiveUrl && isTouchActive) e.preventDefault();
+      }}
+    >
+      {/* Static Screenshot (always mounted underneath as instant fallback) */}
+      <button
+        type="button"
+        onClick={onEnlarge}
+        className="block h-full w-full text-left"
+        aria-label={`Enlarge ${project.title} screenshot`}
+      >
+        <img
+          src={project.screenshots[0].src}
+          alt={project.screenshots[0].alt}
+          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+          loading="lazy"
+        />
+      </button>
+
+      {/* Live Website Preview (mounted on desktop hover or mobile press-and-hold) */}
+      {showLive && project.liveUrl && (
+        <div className="absolute inset-0 z-10 overflow-hidden bg-[#090b10]">
+          <iframe
+            src={project.liveUrl}
+            title={`${project.title} live working preview`}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+            onLoad={() => setIframeLoaded(true)}
+            className={`h-[200%] w-[200%] origin-top-left scale-50 border-0 transition-opacity duration-300 ${
+              iframeLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+          {!iframeLoaded && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#090b10]/70 backdrop-blur-[2px]">
+              <span className="font-mono inline-flex items-center gap-2 rounded border border-[var(--purple)]/70 bg-[var(--background)]/90 px-3 py-1.5 text-xs text-[var(--tertiary)]">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                Loading live preview...
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Top-left Status / Hint Pill */}
+      {hasLiveUrl && (
+        <div className="pointer-events-none absolute top-3 left-3 z-20">
+          {showLive ? (
+            <span className="font-mono inline-flex items-center gap-1.5 rounded border border-emerald-500/60 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+              LIVE PREVIEW
+            </span>
+          ) : (
+            <span className="font-mono inline-flex items-center gap-1.5 rounded border border-[var(--border)]/80 bg-[var(--background)]/85 px-2.5 py-1 text-[11px] text-[var(--primary)] backdrop-blur-sm">
+              <Radio className="h-3 w-3 text-[var(--purple)]" />
+              <span className="hidden sm:inline">Hover for live</span>
+              <span className="sm:hidden">Hold for live</span>
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Mobile Close Live Button */}
+      {isTouchActive && (
+        <button
+          type="button"
+          onClick={() => {
+            setIsTouchActive(false);
+            setIframeLoaded(false);
+          }}
+          className="font-mono absolute top-3 right-3 z-20 inline-flex items-center gap-1 rounded border border-[var(--purple)] bg-[var(--background)]/95 px-2.5 py-1 text-[11px] text-[var(--tertiary)] backdrop-blur-sm"
+        >
+          <X className="h-3 w-3 text-[var(--purple)]" />
+          Exit Live
+        </button>
+      )}
+
+      {/* Bottom-right Enlarge / Open Live Action */}
+      <button
+        type="button"
+        onClick={onEnlarge}
+        className="font-mono absolute right-3 bottom-3 z-20 inline-flex items-center gap-1.5 rounded border border-[var(--purple)]/70 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] text-[var(--tertiary)] backdrop-blur-sm transition-colors hover:border-[var(--purple)]"
+      >
+        <Maximize2 className="h-3 w-3 text-[var(--purple)]" />
+        Enlarge
+      </button>
+    </div>
+  );
+}
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterType>('All');
@@ -118,35 +258,23 @@ export function ProjectsSection() {
                   isFeaturedWide ? 'md:col-span-2 md:grid md:grid-cols-12' : ''
                 }`}
               >
-                {/* Screenshot Cover */}
+                {/* Screenshot Cover + Hover/Hold Live Preview */}
                 {project.screenshots.length > 0 && (
                   <div
                     className={`flex items-center justify-center border-b border-[var(--border)]/70 bg-[#090b10] ${
                       isFeaturedWide ? 'md:col-span-6 md:border-r md:border-b-0' : ''
                     }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() =>
+                    <ProjectCoverPreview
+                      project={project}
+                      onEnlarge={() =>
                         setLightbox({
                           projectTitle: project.title,
                           screenshots: project.screenshots,
                           index: 0,
                         })
                       }
-                      className="group relative block aspect-video w-full overflow-hidden text-left"
-                    >
-                      <img
-                        src={project.screenshots[0].src}
-                        alt={project.screenshots[0].alt}
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                        loading="lazy"
-                      />
-                      <span className="font-mono absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded border border-[var(--purple)]/70 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] text-[var(--tertiary)] backdrop-blur-sm">
-                        <Maximize2 className="h-3 w-3 text-[var(--purple)]" />
-                        Enlarge
-                      </span>
-                    </button>
+                    />
                   </div>
                 )}
 
