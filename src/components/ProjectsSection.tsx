@@ -44,7 +44,6 @@ interface ProjectCoverPreviewProps {
 
 function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [isVideoReady, setIsVideoReady] = useState(false);
   const holdTimerRef = useRef<number | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -77,9 +76,6 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
     if (vid) {
       vid.muted = true;
       vid.defaultMuted = true;
-      if (vid.readyState >= 2) {
-        setIsVideoReady(true);
-      }
       void vid.play().catch(() => {});
     }
   };
@@ -87,7 +83,6 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
   const stopPreview = () => {
     clearHoldTimer();
     setIsPlaying(false);
-    setIsVideoReady(false);
     const vid = videoRef.current;
     if (vid) {
       vid.pause();
@@ -100,7 +95,7 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
     clearHoldTimer();
     holdTimerRef.current = window.setTimeout(() => {
       startPreview();
-    }, 200);
+    }, 150);
   };
 
   return (
@@ -116,7 +111,7 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
         if (hasVideo) e.preventDefault();
       }}
     >
-      {/* Static Screenshot (shown when idle or while video buffers) */}
+      {/* Static Screenshot (shown when idle) */}
       <button
         type="button"
         onClick={onEnlarge}
@@ -136,17 +131,14 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
         <video
           ref={videoRef}
           src={project.previewVideo}
+          poster={project.screenshots[0].src}
           muted
           loop
           playsInline
           preload="auto"
-          onPlaying={() => setIsVideoReady(true)}
-          onCanPlay={() => {
-            if (isPlaying) setIsVideoReady(true);
-          }}
           aria-label={`${project.title} working demo video`}
-          className={`pointer-events-none absolute inset-0 z-10 h-full w-full bg-[#090b10] object-contain transition-opacity duration-300 ${
-            isPlaying && isVideoReady ? 'opacity-100' : 'opacity-0'
+          className={`pointer-events-none absolute inset-0 z-10 h-full w-full bg-[#090b10] object-contain transition-opacity duration-200 ${
+            isPlaying ? 'opacity-100' : 'opacity-0'
           }`}
         />
       )}
@@ -157,7 +149,7 @@ function ProjectCoverPreview({ project, onEnlarge }: ProjectCoverPreviewProps) {
           {isPlaying ? (
             <span className="font-mono inline-flex items-center gap-1.5 rounded border border-emerald-500/60 bg-[var(--background)]/90 px-2.5 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-              {isVideoReady ? 'DEMO VIDEO' : 'LOADING VIDEO...'}
+              DEMO VIDEO
             </span>
           ) : (
             <span className="font-mono inline-flex items-center gap-1.5 rounded border border-[var(--border)]/80 bg-[var(--background)]/85 px-2.5 py-1 text-[11px] text-[var(--primary)] backdrop-blur-sm">
